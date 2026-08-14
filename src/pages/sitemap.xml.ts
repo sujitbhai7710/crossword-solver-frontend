@@ -1,6 +1,6 @@
 import { CROSSWORD_SOURCES } from '../lib/api';
 
-const SITE_URL = 'https://crosswordsolver.dev';
+const SITE_URL = 'https://crosswordanswer.dev';
 
 const pages = [
   '/',

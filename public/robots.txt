@@ -35,4 +35,4 @@ User-agent: CCBot
 Allow: /
 Disallow: /api/
 
-Sitemap: https://crosswordsolver.dev/sitemap.xml
+Sitemap: https://crosswordanswer.dev/sitemap.xml

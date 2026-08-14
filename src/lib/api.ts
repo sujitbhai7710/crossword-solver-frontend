@@ -13,6 +13,8 @@ export const API_BASES = {
   usaTodayDaily: 'https://usa-today-daily-worker.everyman-5b4.workers.dev',
   usaTodayQuick: 'https://usa-today-quick-worker.everyman-5b4.workers.dev',
   wapoDaily: 'https://washington-post-daily-worker.gspeedy.workers.dev',
+  wapoMini: 'https://washington-post-mini-worker.gspeedy.workers.dev',
+  wapoSunday: 'https://washington-post-sunday-worker.gspeedy.workers.dev',
 } as const;
 
 export type ApiSource = keyof typeof API_BASES;
@@ -157,6 +159,26 @@ export const CROSSWORD_SOURCES: CrosswordSource[] = [
     color: '#2e7d32',
     description: 'Political wit and wordplay in the Washington Post daily crossword.',
     todayPath: '/washington-post-crossword-answer-today',
+    archivePath: '/archive',
+  },
+  {
+    slug: 'wapo-mini',
+    name: 'Washington Post Mini',
+    family: 'wapo',
+    baseUrl: API_BASES.wapoMini,
+    color: '#66bb6a',
+    description: 'A fast, fun mini crossword from the Washington Post for a quick daily solve.',
+    todayPath: '/washington-post-mini-crossword-answer-today',
+    archivePath: '/archive',
+  },
+  {
+    slug: 'wapo-sunday',
+    name: 'Washington Post Sunday',
+    family: 'wapo',
+    baseUrl: API_BASES.wapoSunday,
+    color: '#1b5e20',
+    description: 'The big weekly Washington Post Sunday crossword, chock-full of theme and wit.',
+    todayPath: '/washington-post-sunday-crossword-answer-today',
     archivePath: '/archive',
   },
 ];

@@ -16,13 +16,13 @@ const archiveSources = CROSSWORD_SOURCES.map((source) => ({
 <MainLayout
   title="Crossword Archive"
   description="Browse crossword answers by date from NYT, Guardian, LA Times, Atlantic, USA Today, and Washington Post on one clean archive page."
-  canonicalUrl="https://crosswordsolver.dev/archive"
+  canonicalUrl="https://crosswordanswer.dev/archive"
   schema={{
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: 'Crossword Archive',
     description: 'A date-based archive for crossword answers from multiple puzzle publishers.',
-    url: 'https://crosswordsolver.dev/archive'
+    url: 'https://crosswordanswer.dev/archive'
   }}
 >
   <section class="archive-page">
@@ -46,7 +46,7 @@ const archiveSources = CROSSWORD_SOURCES.map((source) => ({
 
         <div class="archive-hero-panel">
           <div class="hero-stat">
-            <strong>13</strong>
+            <strong>15</strong>
             <span>sources connected</span>
           </div>
           <div class="hero-stat">
@@ -73,7 +73,7 @@ const archiveSources = CROSSWORD_SOURCES.map((source) => ({
 
           <div class="field-group">
             <label for="archiveDate">Archive date</label>
-            <input id="archiveDate" type="date" name="date" value={today} max={today} />
+            <input id="archiveDate" type="date" name="date" value={today} />
           </div>
 
           <button class="btn btn-primary archive-submit" type="submit">Load Archive</button>
