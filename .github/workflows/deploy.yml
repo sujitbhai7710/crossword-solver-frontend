@@ -45,3 +45,33 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Ping Bing IndexNow for all pages
+        run: |
+          set -euo pipefail
+
+          # Pull every page URL from the live sitemap (deploy above just went live)
+          sitemap=$(curl -sS --fail https://crosswordanswer.dev/sitemap.xml)
+          urls=$(printf '%s' "$sitemap" | sed -n 's:.*<loc>\([^<]*\)</loc>.*:\1:p' | jq -R -s -c 'split("\n") | map(select(length > 0))')
+
+          payload=$(jq -n \
+            --arg host "crosswordanswer.dev" \
+            --arg key "24401a3d83bf4b529de83366ed449dd6" \
+            --arg keyLocation "https://crosswordanswer.dev/24401a3d83bf4b529de83366ed449dd6.txt" \
+            --argjson urlList "$urls" \
+            '{host: $host, key: $key, keyLocation: $keyLocation, urlList: $urlList}')
+
+          echo "Submitting $(printf '%s' "$urls" | jq 'length') URLs to IndexNow:"
+          printf '%s\n' "$urls" | jq -r '.[]'
+
+          code=$(curl -sS -o /tmp/indexnow-response.txt -w '%{http_code}' \
+            -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "$payload")
+
+          echo "IndexNow response: HTTP $code"
+          cat /tmp/indexnow-response.txt
+          echo
+
+          # IndexNow replies with 200/202 on success
+          [ "$code" = "200" ] || [ "$code" = "202" ]
