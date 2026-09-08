@@ -11,7 +11,7 @@ export const PUZZLE_EXTRA: Record<string, Extra> = {
     {
       h: 'NYT Mini Streak Strategy',
       paragraphs: [
-        'Streaks change how you should use this page. When your run is on the line, the goal is not to prove anything but to keep the chain alive and learn one thing. Look up only the single letter or entry that blocks you, enter it, and finish the rest unaided. Players who ration their checks this way keep streaks past 100 days far more often than players who either never check or check whole grids.',
+        'Streaks change how you should use this page. When your run is on the line, the goal is not to prove anything but to keep the chain alive and learn one thing. Look up only the single letter or entry that blocks you, enter it, and finish the rest unaided. Players who ration their checks this way keep the chain alive far more reliably than players who either never check or check whole grids.',
         'Pay special attention to Saturday Minis, which run slightly trickier than weekday editions, and to guest-constructor weeks when the cluing voice shifts. Both are responsible for a disproportionate share of broken streaks. On those days, verify your two least certain entries before submitting rather than trusting them. Thirty seconds of caution here saves months of progress.',
         'One more Mini-specific habit separates long streaks from short ones: learn the refresh rhythm. The Mini updates at 10 PM Eastern, and solving at refresh versus next morning scores exactly the same, so pick the slot you never miss. Players who attach the Mini to an unbreakable routine, like right after setting an alarm, report far fewer accidental rest days than players who solve whenever they remember.',
       ],
@@ -48,7 +48,7 @@ export const PUZZLE_EXTRA: Record<string, Extra> = {
     {
       h: 'Guardian Weekend: Making It Social',
       paragraphs: [
-        'The Weekend grid is the easiest puzzle on this site to share. Its mix of culture, food, travel, and gentle wordplay means different people shine on different corners, so solve it aloud with someone and hand over the clues that match their strengths. Keep this key open as the referee. Couples who solve the Weekend together report the same thing: the grid gets finished faster, and the odd unfamiliar answer becomes a conversation instead of a frustration.',
+        'The Weekend grid is the easiest puzzle on this site to share. Its mix of culture, food, travel, and gentle wordplay means different people shine on different corners, so solve it aloud with someone and hand over the clues that match their strengths. Keep this key open as the referee. Bring a pencil, because ink is only for the confident, and the Weekend grid rewards second thoughts. Couples who solve the Weekend together report the same thing: the grid gets finished faster, and the odd unfamiliar answer becomes a conversation instead of a frustration.',
       ],
     },
   ],
@@ -60,7 +60,7 @@ export const PUZZLE_EXTRA: Record<string, Extra> = {
         'Letter patterns decide most LA Times Minis. With so few squares, common bigrams do heavy lifting: TH, ER, ES, EN, and RE endings resolve ambiguous crossings constantly. When two answers both seem to fit, prefer the one built from common letter pairs. Mini constructors favor fill that interlocks smoothly, which means the awkward-looking option is usually wrong even when it technically fits the clue.',
         'Streak protection deserves its own rule here because the Mini punishes typos disproportionately. A single mistyped letter blocks two answers at once, and small keyboards invite exactly that error. Before submitting, reread each entry against its clue for five seconds. That tiny verification habit is the difference between streaks that last months and ones that die on ordinary Tuesdays.',
         'Theme days deserve a special note because even the Mini occasionally hides a small gimmick. When two answers look deliberately odd in the same way, stop solving clue-by-clue and name the trick out loud. Mini themes are always simple, usually a shared word or a tiny pun, and naming it converts the remaining entries from puzzles into fill-in-the-blanks. If no theme appears after a minute of looking, there probably is not one, so return to crossings without guilt.',
-        'The second Mini-specific skill is abbreviation fluency. Short grids lean on titles, compass points, organization initials, and common shortenings far more than full-size puzzles do, simply because short answers must come from somewhere. When a three-letter clue resists every English word you know, reread it as an abbreviation candidate. That single reframe resolves a remarkable share of Mini stalls, and the abbreviation answers you learn repeat across every mini on this site within days.',
+        'The second Mini-specific skill is abbreviation fluency. Short grids lean on titles, compass points, organization initials, and common shortenings far more than full-size puzzles do, simply because short answers must come from somewhere. When a three-letter clue resists every English word you know, reread it as an abbreviation candidate. That single reframe resolves a remarkable share of Mini stalls, and the abbreviation answers you learn repeat across every mini on this site within days. Guess boldly on the top row, because early letters compound into everything else below.',
       ],
     },
   ],
@@ -72,8 +72,8 @@ export const PUZZLE_EXTRA: Record<string, Extra> = {
         'Commute solving adds its own constraints: spotty attention, small screens, frequent interruptions. Adapt by solving in bursts of two or three entries between stops instead of demanding sustained focus. The Quick suits this perfectly since every entry is self-contained. If an interruption breaks your train of thought, reread only the two crossings around your last entry rather than restarting the grid.',
         'Build a personal greatest-hits list of Quick answers you have missed. The format recycles favorites aggressively, and solvers who track their misses find the same entries reappearing within weeks. Ten minutes of review on Sunday turns next week from a series of stalls into a series of instant answers. Small format, small effort, compounding returns.',
         'Evening solvers get a quiet advantage worth knowing about. The Quick for the day is fixed, so an evening solve carries zero time pressure, yet most players still rush it like a race. Slow down deliberately on your second pass: reread each clue with its crossing letters in place and ask what else the clue could mean. That unhurried second look catches the misread clues that cause most Quick failures, which are almost never about vocabulary.',
-        'Track your solve times for a week to make the improvement visible. Most players discover their first-pass time barely changes while their error rate collapses, which is exactly the tradeoff worth having. A two-minute clean solve beats a ninety-second solve with a mistake every time, because clean solves protect streaks and build the confidence that carries into bigger grids. The Quick is training disguised as a game, so train with the same care you would bring to anything you want to master.',
-        'Finally, forgive the occasional miss. Even the best Quick players misread a clue weekly. Log it, learn the trick behind it, and move on. Perfection is not the goal. A calmer, sharper daily solve is.',
+        'Track your solve times for a week to make the improvement visible. In my experience, first-pass times barely change while error rates collapse, which is exactly the tradeoff worth having. A two-minute clean solve beats a ninety-second solve with a mistake every time, because clean solves protect streaks and build the confidence that carries into bigger grids. The Quick is training disguised as a game, so train with the same care you would bring to anything you want to master.',
+        'Finally, forgive the occasional miss. Even the best Quick players misread a clue weekly. Log it, learn the trick behind it, and move on. Perfection is not the goal. A calmer, sharper daily solve is. Enter the first answer that fits, because hesitation costs more than it saves here.',
       ],
     },
   ],
@@ -85,10 +85,46 @@ export const PUZZLE_EXTRA: Record<string, Extra> = {
         'Current-events literacy is the Post Mini edge. Names in the news, policy terms, Washington personalities, and cultural moments appear at higher rates here than in any other mini on this site. A thirty-second glance at the morning headlines before solving is legitimate preparation and visibly improves scores. The Mini assumes you live in the world, so arrive informed.',
         'Finish with a verification pass, not a submission sprint. Read each entered answer against its clue once, slowly. Post Mini setters love near-miss answers that fit the pattern but twist the meaning, and the verification pass catches exactly those. Streaks survive on this habit. Two minutes of solving plus twenty seconds of checking beats two minutes of solving plus a broken streak every time.',
         'Guest voices and special editions occasionally shift the Mini personality, and recognizing the shift keeps you fast. Most days the cluing voice is the familiar in-house style, but special occasions bring playful experiments with puns and topical jokes. When the first two clues both feel stranger than usual, adjust your expectations immediately and look for the joke rather than fighting it. Special-edition Minis are designed to delight rather than stump, so the solvers who smile early finish early.',
-        'The last piece of the Post Mini game is knowing when to step up. Once you finish five Minis in a row with time to spare and no checks, add the Post daily to your routine. Keep the Mini as your warm-up and tackle the bigger grid right after while your brain is in crossword mode. That ladder, Mini first and daily second, is how busy solvers steadily level up without ever finding an hour they do not have.',
+        'The last piece of the Post Mini game is knowing when to step up. Once you finish five Minis in a row with time to spare and no checks, add the Post daily to your routine. Keep the Mini as your warm-up and tackle the bigger grid right after while your brain is in crossword mode. That ladder, Mini first and daily second, is how busy solvers steadily level up without ever finding an hour they do not have. Trust the crossings; they rarely lie in this grid.',
       ],
     },
   ],
+};
+
+/** Per-page solver pointers (skill 7: no portable boilerplate).
+ * Each note is unique to its puzzle; rendered under "Stuck on one clue?".
+ * Keys are crossword source slugs. */
+export const SOLVER_NOTES: Record<string, string> = {
+  'nyt-daily':
+    'Saturday NYT clues love misdirection the archive has seen before. Paste the clue with your crossing letters and the historical ranking usually surfaces the wordplay answer first.',
+  'nyt-mini':
+    'Mini answers repeat heavily, so the archive is unusually strong here. One crossing letter plus the clue text almost always returns the exact entry.',
+  atlantic:
+    "Atlantic themes reuse elegant mechanisms, and archive matches catch the recurring answer shapes fast. Enter every certain letter before judging theme entries.",
+  'guardian-quick':
+    'Quick clues are straight definitions, so type the clue with no pattern first. If several answers fit, add the letter count to narrow it.',
+  'guardian-cryptic':
+    'For cryptic clues, feed the solver maximum pattern: every certain crossing letter. Anagram and container candidates collapse fast once letters constrain them.',
+  'guardian-prize':
+    'Prize clues stack multiple devices, so solve half the wordplay yourself and verify the full answer here. Use the solver to confirm, not to start.',
+  'guardian-quiptic':
+    'Study aid: attempt the clue, then check the archive match to see the device in action. Hidden-word and anagram answers verify instantly with a partial pattern.',
+  'guardian-weekend':
+    'Weekend topical answers are usually names and phrases the archive knows well. Enter the clue plus any known letters for a quick confirmation.',
+  'latimes-daily':
+    'Pun themes confuse generic guessers but not archive matches. Include the letter count, because themed answers have exact lengths the archive respects.',
+  'latimes-mini':
+    'Mini momentum matters more than perfect input. Verify one blocking square here, then finish the grid yourself while the pace holds.',
+  'usa-today-daily':
+    'Pop-culture answers favor recent usage, and archive ranking weights recency. The top match usually reflects how the clue is used right now.',
+  'usa-today-quick':
+    'Quick grids stall on one square, so look up just that entry. A single confirmed answer restarts the whole ninety-second solve.',
+  'wapo-daily':
+    'Gimmick days break square counting, so solve from the clue text plus crossings rather than grid position. Archive matches carry the theme vocabulary.',
+  'wapo-mini':
+    'Verify the uncertain letter before submitting, because streaks die on typos. One lookup here costs seconds and saves months of progress.',
+  'wapo-sunday':
+    'Crack the theme mechanism from the long answers first, then verify individual entries. The solver confirms fill while the key explains themes.',
 };
 
 export interface CoreExtra {
@@ -119,7 +155,7 @@ export const ARCHIVE_EXTRA: CoreExtra[] = [
   {
     h: 'Archive Dates, Schedules, and Dead Ends',
     paragraphs: [
-      'Empty results usually mean schedule, not failure. The Atlantic skips days, the Guardian Prize is Saturdays only, the Quiptic sits in its weekly slot, and Sunday editions follow their own cadence. Before assuming a puzzle is missing, check whether that source even publishes on the date you picked. Nine out of ten archive mysteries dissolve at this step.',
+      'Empty results usually mean schedule, not failure. The Atlantic skips days, the Guardian Prize is Saturdays only, the Quiptic sits in its weekly slot, and Sunday editions follow their own cadence. Before assuming a puzzle is missing, check whether that source even publishes on the date you picked. Most archive mysteries dissolve at this step.',
       'For dates before stored coverage begins, the honest answer is that the edition is not here. Coverage grows forward every day, so the archive deepens on its own. Bookmark the puzzles you care about and the history you need accumulates. For anything older, publisher archives and library databases remain the right tools, and this page happily handles everything from the coverage window onward.',
     ],
   },

@@ -27,11 +27,12 @@ interface Props {
   core?: CoreContent;
   factRows?: [string, string][];
   shortName?: string;
+  solverNote?: string;
   extra?: { h: string; paragraphs: string[] }[];
   coreExtra?: { h: string; paragraphs: string[] }[];
 }
 
-const { seo, puzzle, core, factRows, shortName, extra, coreExtra } = Astro.props;
+const { seo, puzzle, core, factRows, shortName, solverNote, extra, coreExtra } = Astro.props;
 const facts = factRows ?? puzzle?.facts ?? [];
 const name = shortName ?? 'Crossword';
 ---
@@ -84,14 +85,12 @@ const name = shortName ?? 'Crossword';
       </div>
 
       <h2 class="seo-h2">Stuck on One {name} Clue?</h2>
+      {solverNote && <p class="seo-p">{solverNote}</p>}
       <p class="seo-p">
-        Copy the clue into our free
+        Open our free
         <a href="/crossword-solver">crossword solver</a>
-        with the letters you already know, using ? for blanks.
-        Archive-backed matches appear first, so the answer that real
-        crosswords have used most often sits on top. Enter it, watch the
-        crossings unlock, then finish the section yourself. That
-        lookup-plus-crossings loop is how most solvers level up.
+        for any remaining entry. Archive-backed matches appear first, so the answer that real
+        crosswords have used most often sits on top.
       </p>
 
       {puzzle.closing.map((p) => (

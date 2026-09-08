@@ -2,11 +2,12 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import PuzzleDisplay from '../components/PuzzleDisplay.astro';
 import SeoArticle from '../components/SeoArticle.astro';
+import CrosswordGrid from '../components/CrosswordGrid.astro';
 import { fetchLatestPuzzle, CROSSWORD_SOURCES } from '../lib/api';
 import { SITE_URL, PUZZLE_METAS, puzzleSeo, breadcrumbJsonLd, articleJsonLd, faqJsonLd } from '../lib/seo';
 import { PUZZLE_CONTENT_A } from '../lib/seo-content-a';
 import { PUZZLE_CONTENT_B } from '../lib/seo-content-b';
-import { PUZZLE_EXTRA } from '../lib/seo-content-c';
+import { PUZZLE_EXTRA, SOLVER_NOTES } from '../lib/seo-content-c';
 
 const meta = PUZZLE_METAS.find((m) => m.slug === 'washington-post-sunday-crossword-answer-today')!;
 const seo = puzzleSeo(meta);
@@ -23,6 +24,9 @@ try {
 }
 
 const pageTitle = seo.title;
+const todayStr = new Date().toISOString().slice(0, 10);
+const gapDays = puzzle && (puzzle as any).date ? Math.floor((new Date(todayStr + 'T12:00:00').getTime() - new Date((puzzle as any).date + 'T12:00:00').getTime()) / 86400000) : 0;
+const isStale = gapDays > meta.staleAfterDays;
 ---
 
 <MainLayout
@@ -48,7 +52,12 @@ const pageTitle = seo.title;
         <p class="page-sub">{seo.intro} Updated daily with the complete Across and Down answer key.</p>
       </div>
 
+      {isStale && puzzle ? (
+        <div class="stale-banner" role="status">Latest available answers: {puzzle.formattedDate}. Today’s puzzle is still being published — check back soon.</div>
+      ) : null}
+
       {puzzle ? (
+        <CrosswordGrid grid={(puzzle as any).grid} label={seo.h1 + ' answer grid'} />
         <PuzzleDisplay
           date={puzzle.date}
           formattedDate={puzzle.formattedDate}
@@ -76,7 +85,7 @@ const pageTitle = seo.title;
         </div>
       )}
 
-      <SeoArticle seo={seo} puzzle={content} shortName="Washington Post Sunday" extra={PUZZLE_EXTRA['wapo-sunday']} />
+      <SeoArticle seo={seo} puzzle={content} shortName="Washington Post Sunday" solverNote={SOLVER_NOTES['wapo-sunday']} extra={PUZZLE_EXTRA['wapo-sunday']} />
     </div>
   </section>
 </MainLayout>
@@ -90,6 +99,7 @@ const pageTitle = seo.title;
   .page-hero { max-width: 780px; margin: 0 auto 24px; text-align: center; }
   .page-hero h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 900; letter-spacing: -0.8px; line-height: 1.12; margin-bottom: 10px; }
   .page-sub { color: var(--color-text-secondary); font-size: 0.98rem; line-height: 1.7; }
+  .stale-banner { max-width: 780px; margin: 0 auto 20px; padding: 12px 16px; border-radius: var(--radius-md); background: #fff8e1; border: 1px solid #f0d060; color: #6d5200; font-size: 0.88rem; line-height: 1.6; text-align: center; }
   .error-state { text-align: center; padding: 56px 24px; max-width: 480px; margin: 0 auto; background: var(--color-bg-card); border-radius: var(--radius-lg); border: 1px solid var(--color-border); }
   .error-icon { margin-bottom: 16px; }
   .error-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }

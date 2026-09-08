@@ -211,25 +211,60 @@ export interface PuzzleMeta {
   schedule: string;
   difficulty: string;
   gridSize: string;
+  staleAfterDays: number;
 }
 
 export const PUZZLE_METAS: PuzzleMeta[] = [
-  { slug: 'nyt-crossword-answer-today', path: '/nyt-crossword-answer-today', sourceSlug: 'nyt-daily', name: 'NYT Crossword', keyword: 'NYT crossword answers today', publisher: 'The New York Times, edited by Joel Fagliano', schedule: 'New puzzle every day at 10 PM ET; Monday easiest, Saturday hardest, large Sunday theme', difficulty: 'Monday easy → Saturday expert; Sunday large themed', gridSize: '15×15 (21×21 Sunday)' },
-  { slug: 'nyt-mini-crossword-answer-today', path: '/nyt-mini-crossword-answer-today', sourceSlug: 'nyt-mini', name: 'NYT Mini Crossword', keyword: 'NYT Mini crossword answers today', publisher: 'The New York Times, edited by Joel Fagliano', schedule: 'New 5×5 puzzle every day at 10 PM ET', difficulty: 'Easy — most solvers finish in 1–3 minutes', gridSize: '5×5' },
-  { slug: 'atlantic-crossword-answer-today', path: '/atlantic-crossword-answer-today', sourceSlug: 'atlantic', name: 'Atlantic Crossword', keyword: 'Atlantic crossword answers today', publisher: 'The Atlantic', schedule: 'New puzzle every weekday', difficulty: 'Medium — clever themes, smooth fill', gridSize: 'Standard daily grid' },
-  { slug: 'guardian-quick-crossword-answer-today', path: '/guardian-quick-crossword-answer-today', sourceSlug: 'guardian-quick', name: 'Guardian Quick Crossword', keyword: 'Guardian Quick crossword answers today', publisher: 'The Guardian', schedule: 'New quick puzzle every weekday', difficulty: 'Easy–medium straight definitions', gridSize: 'Standard British grid' },
-  { slug: 'guardian-cryptic-crossword-answer-today', path: '/guardian-cryptic-crossword-answer-today', sourceSlug: 'guardian-cryptic', name: 'Guardian Cryptic Crossword', keyword: 'Guardian Cryptic crossword answers today', publisher: 'The Guardian (rotating expert setters)', schedule: 'New cryptic every weekday', difficulty: 'Hard — anagrams, hidden words, charades, homophones', gridSize: 'Standard British grid' },
-  { slug: 'guardian-prize-crossword-answer-today', path: '/guardian-prize-crossword-answer-today', sourceSlug: 'guardian-prize', name: 'Guardian Prize Crossword', keyword: 'Guardian Prize crossword answers today', publisher: 'The Guardian weekend edition', schedule: 'New prize puzzle every Saturday', difficulty: 'Hard weekend-level cryptic', gridSize: 'Prize weekend grid' },
-  { slug: 'guardian-quiptic-crossword-answer-today', path: '/guardian-quiptic-crossword-answer-today', sourceSlug: 'guardian-quiptic', name: 'Guardian Quiptic Crossword', keyword: 'Guardian Quiptic crossword answers today', publisher: 'The Guardian (setter Pan and others)', schedule: 'New Quiptic every Sunday/Monday', difficulty: 'Gentle cryptic — ideal beginners’ entry point', gridSize: 'Standard grid, friendlier wordplay' },
-  { slug: 'guardian-weekend-crossword-answer-today', path: '/guardian-weekend-crossword-answer-today', sourceSlug: 'guardian-weekend', name: 'Guardian Weekend Crossword', keyword: 'Guardian Weekend crossword answers today', publisher: 'The Guardian Saturday magazine', schedule: 'New weekend puzzle every Saturday', difficulty: 'Medium — leisurely themed solve', gridSize: 'Weekend magazine grid' },
-  { slug: 'la-times-crossword-answer-today', path: '/la-times-crossword-answer-today', sourceSlug: 'latimes-daily', name: 'LA Times Crossword', keyword: 'LA Times crossword answers today', publisher: 'Los Angeles Times, edited by Patti Varol', schedule: 'New puzzle every day, themed Sundays', difficulty: 'Monday easy → Saturday hard, like NYT but breezier', gridSize: '15×15 (21×21 Sunday)' },
-  { slug: 'la-times-mini-crossword-answer-today', path: '/la-times-mini-crossword-answer-today', sourceSlug: 'latimes-mini', name: 'LA Times Mini Crossword', keyword: 'LA Times Mini crossword answers today', publisher: 'Los Angeles Times', schedule: 'New mini every day', difficulty: 'Easy quick solve', gridSize: 'Compact mini grid' },
-  { slug: 'usa-today-crossword-answer-today', path: '/usa-today-crossword-answer-today', sourceSlug: 'usa-today-daily', name: 'USA Today Crossword', keyword: 'USA Today crossword answers today', publisher: 'USA Today, edited by Erik Agard', schedule: 'New puzzle every day', difficulty: 'Accessible with pop-culture flair', gridSize: 'Standard daily grid' },
-  { slug: 'usa-today-quick-crossword-answer-today', path: '/usa-today-quick-crossword-answer-today', sourceSlug: 'usa-today-quick', name: 'USA Today Quick Crossword', keyword: 'USA Today Quick crossword answers today', publisher: 'USA Today', schedule: 'New quick puzzle every day', difficulty: 'Easy fast solve', gridSize: 'Compact quick grid' },
-  { slug: 'washington-post-crossword-answer-today', path: '/washington-post-crossword-answer-today', sourceSlug: 'wapo-daily', name: 'Washington Post Crossword', keyword: 'Washington Post crossword answers today', publisher: 'The Washington Post (syndicated Evan Birnholz)', schedule: 'New puzzle every day', difficulty: 'Medium with witty political wordplay', gridSize: 'Standard daily grid' },
-  { slug: 'washington-post-mini-crossword-answer-today', path: '/washington-post-mini-crossword-answer-today', sourceSlug: 'wapo-mini', name: 'Washington Post Mini Crossword', keyword: 'Washington Post Mini crossword answers today', publisher: 'The Washington Post', schedule: 'New mini every day', difficulty: 'Easy 2-minute solve', gridSize: 'Compact mini grid' },
-  { slug: 'washington-post-sunday-crossword-answer-today', path: '/washington-post-sunday-crossword-answer-today', sourceSlug: 'wapo-sunday', name: 'Washington Post Sunday Crossword', keyword: 'Washington Post Sunday crossword answers today', publisher: 'The Washington Post (Evan Birnholz Sunday)', schedule: 'Big puzzle every Sunday', difficulty: 'Medium–hard large Sunday theme', gridSize: '21×21 Sunday' },
+  { slug: 'nyt-crossword-answer-today', path: '/nyt-crossword-answer-today', sourceSlug: 'nyt-daily', name: 'NYT Crossword', keyword: 'NYT crossword answers today', publisher: 'The New York Times, edited by Joel Fagliano', schedule: 'New puzzle every day at 10 PM ET; Monday easiest, Saturday hardest, large Sunday theme', difficulty: 'Monday easy → Saturday expert; Sunday large themed', gridSize: '15×15 (21×21 Sunday)', staleAfterDays: 1 },
+  { slug: 'nyt-mini-crossword-answer-today', path: '/nyt-mini-crossword-answer-today', sourceSlug: 'nyt-mini', name: 'NYT Mini Crossword', keyword: 'NYT Mini crossword answers today', publisher: 'The New York Times, edited by Joel Fagliano', schedule: 'New 5×5 puzzle every day at 10 PM ET', difficulty: 'Easy — most solvers finish in 1–3 minutes', gridSize: '5×5', staleAfterDays: 1 },
+  { slug: 'atlantic-crossword-answer-today', path: '/atlantic-crossword-answer-today', sourceSlug: 'atlantic', name: 'Atlantic Crossword', keyword: 'Atlantic crossword answers today', publisher: 'The Atlantic', schedule: 'New puzzle every weekday', difficulty: 'Medium — clever themes, smooth fill', gridSize: 'Standard daily grid', staleAfterDays: 4 },
+  { slug: 'guardian-quick-crossword-answer-today', path: '/guardian-quick-crossword-answer-today', sourceSlug: 'guardian-quick', name: 'Guardian Quick Crossword', keyword: 'Guardian Quick crossword answers today', publisher: 'The Guardian', schedule: 'New quick puzzle every weekday', difficulty: 'Easy–medium straight definitions', gridSize: 'Standard British grid', staleAfterDays: 2 },
+  { slug: 'guardian-cryptic-crossword-answer-today', path: '/guardian-cryptic-crossword-answer-today', sourceSlug: 'guardian-cryptic', name: 'Guardian Cryptic Crossword', keyword: 'Guardian Cryptic crossword answers today', publisher: 'The Guardian (rotating expert setters)', schedule: 'New cryptic every weekday', difficulty: 'Hard — anagrams, hidden words, charades, homophones', gridSize: 'Standard British grid', staleAfterDays: 2 },
+  { slug: 'guardian-prize-crossword-answer-today', path: '/guardian-prize-crossword-answer-today', sourceSlug: 'guardian-prize', name: 'Guardian Prize Crossword', keyword: 'Guardian Prize crossword answers today', publisher: 'The Guardian weekend edition', schedule: 'New prize puzzle every Saturday', difficulty: 'Hard weekend-level cryptic', gridSize: 'Prize weekend grid', staleAfterDays: 8 },
+  { slug: 'guardian-quiptic-crossword-answer-today', path: '/guardian-quiptic-crossword-answer-today', sourceSlug: 'guardian-quiptic', name: 'Guardian Quiptic Crossword', keyword: 'Guardian Quiptic crossword answers today', publisher: 'The Guardian (setter Pan and others)', schedule: 'New Quiptic every Sunday/Monday', difficulty: 'Gentle cryptic — ideal beginners’ entry point', gridSize: 'Standard grid, friendlier wordplay', staleAfterDays: 8 },
+  { slug: 'guardian-weekend-crossword-answer-today', path: '/guardian-weekend-crossword-answer-today', sourceSlug: 'guardian-weekend', name: 'Guardian Weekend Crossword', keyword: 'Guardian Weekend crossword answers today', publisher: 'The Guardian Saturday magazine', schedule: 'New weekend puzzle every Saturday', difficulty: 'Medium — leisurely themed solve', gridSize: 'Weekend magazine grid', staleAfterDays: 8 },
+  { slug: 'la-times-crossword-answer-today', path: '/la-times-crossword-answer-today', sourceSlug: 'latimes-daily', name: 'LA Times Crossword', keyword: 'LA Times crossword answers today', publisher: 'Los Angeles Times, edited by Patti Varol', schedule: 'New puzzle every day, themed Sundays', difficulty: 'Monday easy → Saturday hard, like NYT but breezier', gridSize: '15×15 (21×21 Sunday)', staleAfterDays: 1 },
+  { slug: 'la-times-mini-crossword-answer-today', path: '/la-times-mini-crossword-answer-today', sourceSlug: 'latimes-mini', name: 'LA Times Mini Crossword', keyword: 'LA Times Mini crossword answers today', publisher: 'Los Angeles Times', schedule: 'New mini every day', difficulty: 'Easy quick solve', gridSize: 'Compact mini grid', staleAfterDays: 1 },
+  { slug: 'usa-today-crossword-answer-today', path: '/usa-today-crossword-answer-today', sourceSlug: 'usa-today-daily', name: 'USA Today Crossword', keyword: 'USA Today crossword answers today', publisher: 'USA Today, edited by Erik Agard', schedule: 'New puzzle every day', difficulty: 'Accessible with pop-culture flair', gridSize: 'Standard daily grid', staleAfterDays: 1 },
+  { slug: 'usa-today-quick-crossword-answer-today', path: '/usa-today-quick-crossword-answer-today', sourceSlug: 'usa-today-quick', name: 'USA Today Quick Crossword', keyword: 'USA Today Quick crossword answers today', publisher: 'USA Today', schedule: 'New quick puzzle every day', difficulty: 'Easy fast solve', gridSize: 'Compact quick grid', staleAfterDays: 2 },
+  { slug: 'washington-post-crossword-answer-today', path: '/washington-post-crossword-answer-today', sourceSlug: 'wapo-daily', name: 'Washington Post Crossword', keyword: 'Washington Post crossword answers today', publisher: 'The Washington Post (syndicated Evan Birnholz)', schedule: 'New puzzle every day', difficulty: 'Medium with witty political wordplay', gridSize: 'Standard daily grid', staleAfterDays: 1 },
+  { slug: 'washington-post-mini-crossword-answer-today', path: '/washington-post-mini-crossword-answer-today', sourceSlug: 'wapo-mini', name: 'Washington Post Mini Crossword', keyword: 'Washington Post Mini crossword answers today', publisher: 'The Washington Post', schedule: 'New mini every day', difficulty: 'Easy 2-minute solve', gridSize: 'Compact mini grid', staleAfterDays: 2 },
+  { slug: 'washington-post-sunday-crossword-answer-today', path: '/washington-post-sunday-crossword-answer-today', sourceSlug: 'wapo-sunday', name: 'Washington Post Sunday Crossword', keyword: 'Washington Post Sunday crossword answers today', publisher: 'The Washington Post (Evan Birnholz Sunday)', schedule: 'Big puzzle every Sunday', difficulty: 'Medium–hard large Sunday theme', gridSize: '21×21 Sunday', staleAfterDays: 8 },
 ];
+
+/** Unique answer-first ledes per puzzle (skill 7: no portable boilerplate). */
+const PUZZLE_LEDES: Record<string, string> = {
+  'nyt-daily':
+    "Today's NYT Crossword answers, with every Across and Down solution in clue-number order. Monday grids solve fast and Saturday grids fight back; either way the key below matches today's edition exactly.",
+  'nyt-mini':
+    "Today's NYT Mini Crossword answers for the 5x5 grid, all entries checked against today's edition. One confirmed letter usually unlocks the rest, so start with the clue that blocks you.",
+  atlantic:
+    'Today’s Atlantic Crossword answers, complete Across and Down. Expect literary themes and clean modern fill; the long theme entries below reveal the mechanism fast.',
+  'guardian-quick':
+    "Today's Guardian Quick Crossword answers, every straight definition solved. No cryptic wordplay hides here, so verify the unchecked letters and move on.",
+  'guardian-cryptic':
+    "Today's Guardian Cryptic Crossword answers with full clue texts. Each answer also hides wordplay worth reverse-engineering once you enter it.",
+  'guardian-prize':
+    "Today's Guardian Prize Crossword answers for the Saturday championship grid. Verify a quadrant at a time; the layered wordplay rewards slow solving.",
+  'guardian-quiptic':
+    "Today's Guardian Quiptic Crossword answers, the gentle training cryptic. Check freely and name each device; that is how cryptic grammar sinks in.",
+  'guardian-weekend':
+    "Today's Guardian Weekend Crossword answers from the Saturday magazine. Broad, topical, and best solved slowly; the long entries carry the theme.",
+  'latimes-daily':
+    "Today's LA Times Crossword answers, full Across and Down key. Playful pun themes rule here, so read the longest entries as a set first.",
+  'latimes-mini':
+    "Today's LA Times Mini Crossword answers in one compact key. Small grid, ninety-second habit; verify one square and momentum returns.",
+  'usa-today-daily':
+    'Today’s USA Today Crossword answers with pop-culture flair. Contemporary references dominate, so trust the current answer over the classic one.',
+  'usa-today-quick':
+    "Today's USA Today Quick Crossword answers for the fastest grid on this site. Two minutes, done; check the square that stalls you.",
+  'wapo-daily':
+    "Today's Washington Post Crossword answers, witty and news-savvy. Gimmick days happen often, so trust the key's letter counts over square counts.",
+  'wapo-mini':
+    'Today’s Washington Post Mini Crossword answers, a two-minute warm-up. Modern clues, tiny grid; verify before submitting to protect the streak.',
+  'wapo-sunday':
+    'Today’s Washington Post Sunday Crossword answers for the big 21x21. Read the theme entries together first; the mechanism opens up the grid.',
+};
 
 export function puzzleSeo(meta: PuzzleMeta): PageSeo {
   const tc = titleCase(meta.keyword);
@@ -252,7 +287,7 @@ export function puzzleSeo(meta: PuzzleMeta): PageSeo {
     description,
     keywords: `${meta.keyword}, ${meta.keyword.replace('today', 'solution')}, ${meta.name} answers, ${meta.name} solutions, ${meta.name} clues and answers, today ${meta.name.toLowerCase()} solution`,
     h1: tc,
-    intro: `Today's complete ${meta.name} answers with every Across and Down solution, updated daily. Check a single clue or verify your finished grid.`,
+    intro: PUZZLE_LEDES[meta.sourceSlug] ?? `Today's complete ${meta.name} answers with every Across and Down solution, updated daily.`,
     author: 'CrosswordAnswer Editorial Team',
     datePublished: '2025-01-15',
     dateModified: '2026-09-08',
@@ -340,8 +375,7 @@ export function articleJsonLd(seo: PageSeo) {
   };
 }
 
-export function faqJsonLd(faqs: SeoFaq[]) {
-  return {
+export function faqJsonLd(faqs: SeoFaq[]) {  return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: faqs.map((f) => ({
@@ -349,5 +383,46 @@ export function faqJsonLd(faqs: SeoFaq[]) {
       name: f.q,
       acceptedAnswer: { '@type': 'Answer', text: f.a },
     })),
+  };
+}
+
+/** Skill 6/7 template #4: genuine SoftwareApplication markup for the tool. */
+export function softwareAppJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'CrosswordAnswer Solver',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Web',
+    url: `${SITE_URL}/crossword-solver`,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description:
+      'Free crossword solver: enter any clue with a letter pattern to get ranked answers from archived crossword clues.',
+  };
+}
+
+/** Skill 6: HowTo markup matching the visible pattern guide on the page. */
+export function solverHowToJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'How to solve a crossword clue with the CrosswordAnswer solver',
+    step: [
+      {
+        '@type': 'HowToStep',
+        name: 'Type the clue',
+        text: 'Enter the clue exactly as printed in the puzzle.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Add known letters',
+        text: 'Type known letters in place and use ? for every unknown square, for example O?E?.',
+      },
+      {
+        '@type': 'HowToStep',
+        name: 'Pick the top archive match',
+        text: 'Choose the top archive-backed answer and check it against your crossing letters.',
+      },
+    ],
   };
 }

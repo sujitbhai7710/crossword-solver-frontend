@@ -1,0 +1,50 @@
+---
+/**
+ * CrosswordGrid — static answer-grid renderer (xwordinfo-style).
+ *
+ * WORKER DATA CONTRACT (not yet provided by any worker):
+ *  puzzle.grid = string[] with one entry per row, e.g.
+ *    ["J ADE", ".PINE"] where "." (or "#") = black square and any
+ *    other char = the answer letter for that cell.
+ *  All rows must share one width. Letters render uppercase.
+ *
+ * Until workers ship `grid`, this component renders nothing — no
+ * placeholder, no fake squares (skills: never publish invented content).
+ * Pure static HTML, zero client JS, fully crawlable with real alt text.
+ */
+interface Props {
+  grid?: string[] | null;
+  label?: string;
+}
+
+const { grid, label = 'Answer grid' } = Astro.props;
+const rows = Array.isArray(grid) && grid.length > 0 && grid.every((r) => typeof r === 'string' && r.length === grid[0].length) ? grid : null;
+---
+
+{rows && (
+  <figure class="xgrid" role="img" aria-label={label}>
+    <div class="xgrid-rows">
+      {rows.map((row) => (
+        <div class="xgrid-row">
+          {row.split('').map((ch) => (
+            ch === '.' || ch === '#' ? (
+              <span class="xcell xcell-block" aria-hidden="true" />
+            ) : (
+              <span class="xcell">{ch.toUpperCase()}</span>
+            )
+          ))}
+        </div>
+      ))}
+    </div>
+    <figcaption class="xgrid-cap">{label}</figcaption>
+  </figure>
+)}
+
+<style>
+  .xgrid { margin: 0 auto 24px; max-width: 560px; }
+  .xgrid-rows { display: grid; gap: 2px; }
+  .xgrid-row { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; }
+  .xcell { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: clamp(0.6rem, 2.4vw, 0.95rem); background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: 3px; }
+  .xcell-block { background: #1a1a1a; border-color: #1a1a1a; }
+  .xgrid-cap { margin-top: 8px; text-align: center; font-size: 0.8rem; color: var(--color-text-muted); }
+</style>

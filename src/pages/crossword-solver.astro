@@ -2,7 +2,7 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import SeoArticle from '../components/SeoArticle.astro';
 import CrosswordSolver from '../components/CrosswordSolver.svelte';
-import { SITE_URL, PAGE_SEO, breadcrumbJsonLd, articleJsonLd, faqJsonLd } from '../lib/seo';
+import { SITE_URL, PAGE_SEO, breadcrumbJsonLd, articleJsonLd, faqJsonLd, softwareAppJsonLd, solverHowToJsonLd } from '../lib/seo';
 import { CORE_CONTENT } from '../lib/seo-content-b';
 import { SOLVER_EXTRA } from '../lib/seo-content-c';
 
@@ -17,7 +17,7 @@ const seo = PAGE_SEO.solver;
   datePublished={seo.datePublished}
   dateModified={seo.dateModified}
   canonicalUrl={SITE_URL + seo.path}
-  schema={[articleJsonLd(seo), faqJsonLd(seo.faqs), breadcrumbJsonLd([{ name: 'Home', url: SITE_URL + '/' }, { name: seo.h1, url: SITE_URL + seo.path }])]}
+  schema={[articleJsonLd(seo), faqJsonLd(seo.faqs), softwareAppJsonLd(), solverHowToJsonLd(), breadcrumbJsonLd([{ name: 'Home', url: SITE_URL + '/' }, { name: seo.h1, url: SITE_URL + seo.path }])]}
 >
   <section class="page-section">
     <div class="container">

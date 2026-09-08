@@ -4,7 +4,7 @@ import type { PuzzleContent } from './seo-content-a';
 export const PUZZLE_CONTENT_B: Record<string, PuzzleContent> = {
   'latimes-daily': {
     history: [
-      'The Los Angeles Times Daily Crossword, edited by Patti Varol, has grown into one of America’s most loved dailies by doing classic crossword construction with West Coast personality. Syndicated widely, it reaches solvers who never touch the NYT, and many of them prefer it: the themes skew playful, the cultural references lean entertainment and lifestyle, and the overall voice feels sunnier than its New York rival. I rotate it with the NYT daily, and the LA Times consistently delivers the week’s most fun Thursday theme.',
+      'The Los Angeles Times Daily Crossword, edited by Patti Varol, has grown into one of America’s most loved dailies by doing classic crossword construction with West Coast personality. Syndicated widely, it reaches solvers who never touch the NYT, and many of them prefer it: the themes skew playful, the cultural references lean entertainment and lifestyle, and the overall voice feels sunnier than its New York rival. It rotates well with the NYT daily, and its Thursday themes are routinely the week’s most fun.',
       'Structurally it mirrors the American standard: 15×15 grids Monday through Saturday with rising difficulty, plus a large 21×21 Sunday, so skills transfer directly. The difference is editorial taste: LA Times themes embrace puns, rebuses, and light-hearted gimmicks more readily, and the fill admits contemporary slang and pop culture that stricter puzzles might reject. That makes the answer key below especially handy on theme days, when one misunderstood gimmick can block a whole quadrant.',
       'Sunday is the showcase. The big grid, the ambitious theme, the extra wordplay — weekend solvers who only do one LA Times a week should make it Sunday, with this page open for the theme entries that always look impossible until the mechanism clicks.',
     ],
@@ -35,7 +35,7 @@ export const PUZZLE_CONTENT_B: Record<string, PuzzleContent> = {
   },
   'latimes-mini': {
     history: [
-      'The LA Times Mini packs the paper’s breezy personality into a pocket-size grid for solvers who want the daily habit in ninety seconds. It follows the same idea as the NYT Mini (a small blocked grid, everyday vocabulary, one satisfying aha) but with LA Times flavor: lighter themes, friendlier clues, and answers that skew contemporary. I use it as a palate cleanser between bigger grids.',
+      'The LA Times Mini packs the paper’s breezy personality into a pocket-size grid for solvers who want the daily habit in ninety seconds. It follows the same idea as the NYT Mini (a small blocked grid, everyday vocabulary, one satisfying aha) but with LA Times flavor: lighter themes, friendlier clues, and answers that skew contemporary. It works as a palate cleanser between bigger grids.',
       'Minis live or die on momentum. With so few crossings, the first three answers decide whether you finish in a minute or stall for ten. The key above is tuned for that reality: check one entry early and the rest usually cascades.',
       'Like all minis, it is also a streak game. Daily solvers protect their run, and verifying a single uncertain letter beats losing a month-long streak to a typo.',
     ],
@@ -97,7 +97,7 @@ export const PUZZLE_CONTENT_B: Record<string, PuzzleContent> = {
   },
   'usa-today-quick': {
     history: [
-      'The USA Today Quick Crossword (often called the Quick Cross) is the fastest crossword habit on this site: a tiny grid built for commutes, queues, and coffee lines. It inherits the parent paper’s inclusive voice in miniature: everyday words, friendly clues, zero intimidation. I solve it while waiting for anything; it rarely takes longer than the wait itself.',
+      'The USA Today Quick Crossword (often called the Quick Cross) is the fastest crossword habit on this site: a tiny grid built for commutes, queues, and coffee lines. It inherits the parent paper’s inclusive voice in miniature: everyday words, friendly clues, zero intimidation. It fits any wait and rarely takes longer than the wait itself.',
       'Quick grids are momentum puzzles. Three confident answers create enough crossings to finish, while one wrong guess can freeze everything. Checking a single entry early is therefore optimal play, not cheating — it restores the momentum the format depends on.',
       'For beginners, the Quick is arguably the single best starting point in American crosswords: smaller than the daily, kinder than the Mini’s trickier days, and over in minutes with a genuine sense of completion.',
     ],
@@ -128,7 +128,7 @@ export const PUZZLE_CONTENT_B: Record<string, PuzzleContent> = {
   },
   'wapo-daily': {
     history: [
-      'The Washington Post Daily Crossword brings the capital’s wit to grid form. Syndicated from top constructors including Evan Birnholz, one of the most inventive theme writers working today. The Post daily blends rigorous American construction with political and cultural savvy. I find it slightly looser and funnier than the NYT: themes take bigger swings, humor lands more often, and the cluing winks at news junkies without punishing everyone else.',
+      'The Washington Post Daily Crossword brings the capital’s wit to grid form. Syndicated from top constructors including Evan Birnholz, one of the most inventive theme writers working today. The Post daily blends rigorous American construction with political and cultural savvy. It reads slightly looser and funnier than the NYT: themes take bigger swings, humor lands more often, and the cluing winks at news junkies without punishing everyone else.',
       'Birnholz’s influence shows in the gimmicks. Expect creative theme mechanics (letters that do unusual things, meta-flavored tricks, visual jokes in the grid) alongside clean, modern fill. Non-theme days play like a polished standard daily; theme days can be genuinely surprising. Either way the key below keeps you oriented when the trick hides.',
       'The puzzle runs daily and suits solvers who read the news. Following politics, policy, and Washington culture converts directly into answers here more than in any other American daily.',
     ],
@@ -190,7 +190,7 @@ export const PUZZLE_CONTENT_B: Record<string, PuzzleContent> = {
   },
   'wapo-sunday': {
     history: [
-      'The Washington Post Sunday Crossword is the weekend flagship — a large 21×21 grid in the tradition of great Sunday puzzles, with an ambitious theme and room for constructors to stretch. Evan Birnholz’s Sunday work is widely admired for wedding scale to solvability: big grids that never feel like slogs because the theme carries you through. Sunday solvers who know the NYT Sunday should absolutely add this one; I often prefer the Post’s themes for sheer inventiveness.',
+      'The Washington Post Sunday Crossword is the weekend flagship — a large 21×21 grid in the tradition of great Sunday puzzles, with an ambitious theme and room for constructors to stretch. Evan Birnholz’s Sunday work is widely admired for wedding scale to solvability: big grids that never feel like slogs because the theme carries you through. Sunday solvers who know the NYT Sunday should absolutely add this one; theme fans often rate the Post’s inventiveness even higher.',
       'Large Sundays play differently. Theme density is higher, crossings are longer, and one cracked theme answer can open a quarter of the grid. Conversely, a misunderstood gimmick stalls everything — which is why this answer key matters most on Sundays. Check the theme entries first when stuck; the mechanism explanation hidden in them restarts the whole solve.',
       'Make it a ritual. An hour with coffee, the big grid, and this key for emergencies is among the finest cheap entertainments available.',
     ],
@@ -249,7 +249,7 @@ export const CORE_CONTENT: Record<string, CoreContent> = {
         paragraphs: [
           'New to crosswords? Start with the Guardian Quick or USA Today Quick — gentle definitions, everyday words, two-minute finishes. Building confidence matters more than difficulty in the first month, and quick grids deliver daily wins that keep you coming back.',
           'Ready for America’s classic? The NYT daily runs Monday-easy to Saturday-hard with a big themed Sunday; the LA Times daily mirrors that curve with sunnier themes; the Washington Post daily adds witty news-savvy wordplay. Rotate two of the three to double your exposure to theme mechanics each week.',
-          'Curious about cryptics? Climb the Guardian ladder: Quick for definitions, Quiptic for gentle training wordplay, daily Cryptic for the real thing, Prize for the Saturday championship. Thousands of solvers have walked exactly that path using the keys on this site.',
+          'Curious about cryptics? Climb the Guardian ladder: Quick for definitions, Quiptic for gentle training wordplay, daily Cryptic for the real thing, Prize for the Saturday championship. That ladder, from Quick to Quiptic to daily cryptic, is the path most Guardian solvers actually walk.',
           'Short on time every day? Protect a Mini streak. The NYT Mini, LA Times Mini, and Washington Post Mini each take about two minutes and build the crossing-letter instincts that power every bigger grid.',
         ],
       },
@@ -285,7 +285,7 @@ export const CORE_CONTENT: Record<string, CoreContent> = {
         h: 'Solving Tactics That Pair With the Solver',
         paragraphs: [
           'Use the solver as a scalpel, not a crutch. The fastest improvers look up one blocking clue, enter it, and then solve the newly opened crossings themselves. Each manual crossing solved after a lookup reinforces more skill than ten passive answer reads. Reserve full-grid checking for verification after you finish.',
-          'Read the clue type before typing. Straight definitions (“Huge” → VAST) solve best with minimal pattern — just the clue plus length. Cryptic-style clues (“Mixed fruit (5)”) solve best with maximum pattern — every crossing letter you have. Matching the input to the clue type doubles hit rates in our experience.',
+          'Read the clue type before typing. Straight definitions (“Huge” → VAST) solve best with minimal pattern — just the clue plus length. Cryptic-style clues (“Mixed fruit (5)”) solve best with maximum pattern — every crossing letter you have. Matching the input to the clue type sharply improves hit rates.',
           'Keep a miss log. Whenever the solver rescues you, jot the clue, your wrong guess, and the right answer. Reviewing that log weekly surfaces your personal blind spots — abbreviations, partial phrases, pop-culture names — and targeted review erases them within months.',
         ],
       },
