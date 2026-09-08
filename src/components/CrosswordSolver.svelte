@@ -137,7 +137,7 @@
 <div class="solver-wrap">
   <div class="solver-head">
     <span class="solver-kicker">Archive-first search</span>
-    <h1 class="solver-title">Crossword Solver</h1>
+    <h2 class="solver-title">Crossword Solver</h2>
     <p class="solver-subtitle">
       Search your clue, add a pattern if you know some letters, or tap a letter count to narrow the field.
     </p>

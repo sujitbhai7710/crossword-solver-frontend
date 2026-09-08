@@ -1,9 +1,23 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
+import SeoArticle from '../components/SeoArticle.astro';
 import { CROSSWORD_SOURCES } from '../lib/api';
+import { SITE_URL, PAGE_SEO, breadcrumbJsonLd, articleJsonLd, faqJsonLd } from '../lib/seo';
+import { CORE_CONTENT } from '../lib/seo-content-b';
+
+const seo = PAGE_SEO.home;
 ---
 
-<MainLayout title="Home" canonicalUrl="https://crosswordanswer.dev">
+<MainLayout
+  title={seo.title}
+  description={seo.description}
+  keywords={seo.keywords}
+  author={seo.author}
+  datePublished={seo.datePublished}
+  dateModified={seo.dateModified}
+  canonicalUrl="https://crosswordanswer.dev/"
+  schema={[articleJsonLd(seo), faqJsonLd(seo.faqs), breadcrumbJsonLd([{ name: 'Home', url: SITE_URL + '/' }])]}
+>
   <!-- Hero -->
   <section class="hero">
     <div class="container hero-container">
@@ -109,6 +123,8 @@ import { CROSSWORD_SOURCES } from '../lib/api';
           </div>
         </div>
       </div>
+
+      <SeoArticle seo={seo} core={CORE_CONTENT.home} />
     </div>
   </section>
 </MainLayout>

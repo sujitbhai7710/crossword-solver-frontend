@@ -1,24 +1,39 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import PuzzleDisplay from '../components/PuzzleDisplay.astro';
+import SeoArticle from '../components/SeoArticle.astro';
 import { fetchLatestMiniPuzzle, CROSSWORD_SOURCES } from '../lib/api';
+import { SITE_URL, PUZZLE_METAS, puzzleSeo, breadcrumbJsonLd, articleJsonLd, faqJsonLd } from '../lib/seo';
+import { PUZZLE_CONTENT_A } from '../lib/seo-content-a';
+import { PUZZLE_CONTENT_B } from '../lib/seo-content-b';
+import { PUZZLE_EXTRA } from '../lib/seo-content-c';
 
-const source = CROSSWORD_SOURCES.find(s => s.slug === 'nyt-mini')!;
+const meta = PUZZLE_METAS.find((m) => m.slug === 'nyt-mini-crossword-answer-today')!;
+const seo = puzzleSeo(meta);
+const source = CROSSWORD_SOURCES.find((s) => s.slug === 'nyt-mini')!;
+const content = ({ ...PUZZLE_CONTENT_A, ...PUZZLE_CONTENT_B } as Record<string, any>)['nyt-mini'];
 let puzzle = null;
 let error = '';
 
 try {
   puzzle = await fetchLatestMiniPuzzle();
-  if (!puzzle) error = 'No mini puzzle found for today. Check back later!';
+  if (!puzzle) error = 'No puzzle found for today. Check back later!';
 } catch (e: any) {
-  error = e.message || 'Failed to fetch mini puzzle data.';
+  error = e.message || 'Failed to fetch puzzle data.';
 }
 
+const pageTitle = seo.title;
 ---
 
 <MainLayout
-  title="NYT Mini Crossword Answers Today"
-  description="Today's NYT Mini Crossword answers and complete solutions. Quick answers for the New York Times Mini crossword puzzle."
+  title={pageTitle}
+  description={seo.description}
+  keywords={seo.keywords}
+  author={seo.author}
+  datePublished={seo.datePublished}
+  dateModified={seo.dateModified}
+  canonicalUrl={SITE_URL + seo.path}
+  schema={[articleJsonLd(seo), faqJsonLd(seo.faqs), breadcrumbJsonLd([{ name: 'Home', url: SITE_URL + '/' }, { name: seo.h1, url: SITE_URL + seo.path }])]}
 >
   <section class="page-section">
     <div class="container">
@@ -28,11 +43,16 @@ try {
         <span>NYT Mini Crossword</span>
       </nav>
 
+      <div class="page-hero">
+        <h1>{seo.h1}</h1>
+        <p class="page-sub">{seo.intro} Updated daily with the complete Across and Down answer key.</p>
+      </div>
+
       {puzzle ? (
         <PuzzleDisplay
           date={puzzle.date}
           formattedDate={puzzle.formattedDate}
-          title={puzzle.title || 'NYT Mini Crossword Answers Today'}
+          title={puzzle.title || seo.h1}
           author={puzzle.author}
           editor={puzzle.editor}
           dayOfWeek={puzzle.dayOfWeek}
@@ -45,27 +65,18 @@ try {
       ) : (
         <div class="error-state">
           <div class="error-icon">
-            <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+            <svg width="48" height="48" viewBox="0 0 48 48" fill="none" aria-hidden="true">
               <circle cx="24" cy="24" r="22" stroke="#d93025" stroke-width="2"/>
               <path d="M24 16v12M24 32v2" stroke="#d93025" stroke-width="2" stroke-linecap="round"/>
             </svg>
           </div>
-          <h2 class="error-title">Unable to Load Mini Puzzle</h2>
+          <h2 class="error-title">Unable to Load Puzzle</h2>
           <p class="error-msg">{error}</p>
           <a href="/" class="btn btn-secondary">Back to Home</a>
         </div>
       )}
 
-      <div class="content-section">
-        <h2 class="content-heading">About the NYT Mini Crossword</h2>
-        <p class="content-text">
-          The New York Times Mini Crossword is a compact 5x5 grid puzzle introduced in 2014, designed to be completed in just a few minutes. Despite its small size, the Mini packs a punch with clever clues that range from straightforward to surprisingly tricky. It has become incredibly popular as a quick daily mental exercise, often solved during commutes or coffee breaks by millions of puzzle enthusiasts.
-        </p>
-        <div class="content-links">
-          <a href="/archive" class="btn btn-ghost">Browse NYT Mini Archive</a>
-          <a href="/crossword-solver" class="btn btn-ghost">Open Crossword Solver</a>
-        </div>
-      </div>
+      <SeoArticle seo={seo} puzzle={content} shortName="NYT Mini Crossword" extra={PUZZLE_EXTRA['nyt-mini']} />
     </div>
   </section>
 </MainLayout>
@@ -76,12 +87,11 @@ try {
   .breadcrumb a { color: var(--color-text-muted); }
   .breadcrumb a:hover { color: var(--color-accent); }
   .bc-sep { color: var(--color-border); }
+  .page-hero { max-width: 780px; margin: 0 auto 24px; text-align: center; }
+  .page-hero h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 900; letter-spacing: -0.8px; line-height: 1.12; margin-bottom: 10px; }
+  .page-sub { color: var(--color-text-secondary); font-size: 0.98rem; line-height: 1.7; }
   .error-state { text-align: center; padding: 56px 24px; max-width: 480px; margin: 0 auto; background: var(--color-bg-card); border-radius: var(--radius-lg); border: 1px solid var(--color-border); }
   .error-icon { margin-bottom: 16px; }
   .error-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
   .error-msg { color: var(--color-text-muted); margin-bottom: 20px; line-height: 1.6; font-size: 0.9rem; }
-  .content-section { margin-top: 40px; max-width: 760px; margin-left: auto; margin-right: auto; }
-  .content-heading { font-size: 1.3rem; font-weight: 700; margin-bottom: 14px; }
-  .content-text { color: var(--color-text-secondary); font-size: 0.92rem; line-height: 1.8; margin-bottom: 14px; }
-  .content-links { display: flex; gap: 8px; margin-top: 20px; flex-wrap: wrap; }
 </style>

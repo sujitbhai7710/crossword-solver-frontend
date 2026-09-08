@@ -1,7 +1,12 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
+import SeoArticle from '../components/SeoArticle.astro';
 import { CROSSWORD_SOURCES, getTodayStr } from '../lib/api';
+import { SITE_URL, PAGE_SEO, breadcrumbJsonLd, articleJsonLd, faqJsonLd } from '../lib/seo';
+import { CORE_CONTENT } from '../lib/seo-content-b';
+import { ARCHIVE_EXTRA } from '../lib/seo-content-c';
 
+const seo = PAGE_SEO.archive;
 const today = getTodayStr();
 const archiveSources = CROSSWORD_SOURCES.map((source) => ({
   slug: source.slug,
@@ -14,16 +19,20 @@ const archiveSources = CROSSWORD_SOURCES.map((source) => ({
 ---
 
 <MainLayout
-  title="Crossword Archive"
-  description="Browse crossword answers by date from NYT, Guardian, LA Times, Atlantic, USA Today, and Washington Post on one clean archive page."
+  title={seo.title}
+  description={seo.description}
+  keywords={seo.keywords}
+  author={seo.author}
+  datePublished={seo.datePublished}
+  dateModified={seo.dateModified}
   canonicalUrl="https://crosswordanswer.dev/archive"
-  schema={{
+  schema={[articleJsonLd(seo), faqJsonLd(seo.faqs), breadcrumbJsonLd([{ name: 'Home', url: SITE_URL + '/' }, { name: 'Crossword Archive', url: SITE_URL + '/archive' }]), {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: 'Crossword Archive',
     description: 'A date-based archive for crossword answers from multiple puzzle publishers.',
     url: 'https://crosswordanswer.dev/archive'
-  }}
+  }]}
 >
   <section class="archive-page">
     <div class="container">
@@ -90,6 +99,8 @@ const archiveSources = CROSSWORD_SOURCES.map((source) => ({
       </div>
 
       <div id="archiveResult" class="archive-result" hidden></div>
+
+      <SeoArticle seo={seo} core={CORE_CONTENT.archive} coreExtra={ARCHIVE_EXTRA} />
     </div>
   </section>
 

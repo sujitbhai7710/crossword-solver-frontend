@@ -7,6 +7,10 @@ interface Props {
   title: string;
   description?: string;
   canonicalUrl?: string;
+  keywords?: string;
+  author?: string;
+  datePublished?: string;
+  dateModified?: string;
   ogType?: string;
   ogImage?: string;
   robots?: string;
@@ -17,15 +21,19 @@ const {
   title,
   description = 'Get today\'s crossword answers for NYT, Guardian, LA Times, Atlantic, and more. Free crossword solver tool with pattern matching.',
   canonicalUrl,
+  keywords = 'crossword answers today, nyt crossword answers today, guardian crossword answers, crossword solver, mini crossword answers',
+  author = 'CrosswordAnswer Editorial Team',
+  datePublished,
+  dateModified,
   ogType = 'website',
   ogImage = '/favicon.svg',
-  robots = 'index, follow',
+  robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
   schema = [],
 } = Astro.props;
 
-const siteName = 'CrosswordSolver';
+const siteName = 'CrosswordAnswer';
 const siteUrl = 'https://crosswordanswer.dev';
-const fullTitle = `${title} | ${siteName}`;
+const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
 const canonical = canonicalUrl || `${siteUrl}${Astro.url.pathname}`;
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
 const baseSchema = [
@@ -33,8 +41,10 @@ const baseSchema = [
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: siteName,
+    alternateName: ['CrosswordSolver', 'Crossword Answers Today'],
     description,
     url: siteUrl,
+    inLanguage: 'en-US',
     potentialAction: {
       '@type': 'SearchAction',
       target: `${siteUrl}/crossword-solver?clue={search_term_string}`,
@@ -46,7 +56,8 @@ const baseSchema = [
     '@type': 'Organization',
     name: siteName,
     url: siteUrl,
-    logo: `${siteUrl}/favicon.svg`
+    logo: `${siteUrl}/favicon.svg`,
+    sameAs: [],
   }
 ];
 const extraSchema = Array.isArray(schema) ? schema : [schema];
@@ -54,14 +65,28 @@ const schemaGraph = [...baseSchema, ...extraSchema.filter(Boolean)];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content={author} />
+    {datePublished && <meta name="article:published_time" content={datePublished} />}
+    {dateModified && <meta name="article:modified_time" content={dateModified} />}
     <meta name="theme-color" content="#1a73e8" />
     <meta name="robots" content={robots} />
+    <meta name="bingbot" content={robots} />
+    <meta name="googlebot" content={robots} />
+    <meta name="geo.region" content="US" />
+    <meta name="language" content="English" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!-- Feeds & machine-readable guides -->
+    <link rel="alternate" type="application/rss+xml" title={`${siteName} — Latest answers`} href={`${siteUrl}/rss.xml`} />
+    <link rel="help" href="/llms.txt" />
 
     <!-- Google Analytics (gtag.js) - async, non-blocking, preconnected -->
     <link rel="preconnect" href="https://www.googletagmanager.com" />
@@ -84,15 +109,20 @@ const schemaGraph = [...baseSchema, ...extraSchema.filter(Boolean)];
     <meta property="og:site_name" content={siteName} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={fullTitle} />
+    <meta property="og:locale" content="en_US" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={fullTitle} />
 
-    <!-- Canonical -->
+    <!-- Canonical + hreflang -->
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en-us" href={canonical} />
+    <link rel="alternate" hreflang="x-default" href={canonical} />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

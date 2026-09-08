@@ -3,7 +3,12 @@ Allow: /
 Disallow: /api/
 Disallow: /*?date=
 
+# OpenAI crawlers
 User-agent: GPTBot
+Allow: /
+Disallow: /api/
+
+User-agent: OAI-SearchBot
 Allow: /
 Disallow: /api/
 
@@ -11,7 +16,12 @@ User-agent: ChatGPT-User
 Allow: /
 Disallow: /api/
 
+# Anthropic crawlers
 User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-SearchBot
 Allow: /
 Disallow: /api/
 
@@ -19,11 +29,34 @@ User-agent: Claude-User
 Allow: /
 Disallow: /api/
 
+# Perplexity
 User-agent: PerplexityBot
 Allow: /
 Disallow: /api/
 
 User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+
+# Google AI / Gemini
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+
+User-agent: Google-CloudVertexBot
+Allow: /
+Disallow: /api/
+
+# Other AI crawlers
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /api/
+
+User-agent: YouBot
 Allow: /
 Disallow: /api/
 
@@ -36,3 +69,4 @@ Allow: /
 Disallow: /api/
 
 Sitemap: https://crosswordanswer.dev/sitemap.xml
+IndexNow: d413fa37f2d0d15edd8752d05615443b6cb4bfbb1853c58cbfc34a9d9479a479

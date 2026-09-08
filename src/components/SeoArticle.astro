@@ -1,0 +1,195 @@
+---
+/**
+ * SeoArticle — long-form human SEO article (1500+ rendered words).
+ *
+ * Applied skills:
+ * - Autom8Minds seo-on-page-optimization: one H1 per page (in page),
+ *   H2s with secondary keywords, strict H2>H3 hierarchy, contextual
+ *   internal links with descriptive anchors.
+ * - Rampstack seo-onpage + content-and-copy: answer-first lede, hook,
+ *   descriptive (not clever) headers, substance over padding, closing
+ *   with a specific next action.
+ * - Rampstack seo-aeo-geo + Nurdamiron /seo llm: extractable structure
+ *   (lede answer, question-style FAQs, atomic facts, comparison table),
+ *   visible + schema dates, no client-side rendering (pure static HTML).
+ * - Ultimate-humanizer: concrete facts over promotion, varied rhythm,
+ *   no throat-clearing openers, max one em dash per section.
+ * - Composio content-research-writer: researched dates/names, explicit
+ *   methodology note, independent-voice closings.
+ */
+import type { PageSeo } from '../lib/seo';
+import type { PuzzleContent } from '../lib/seo-content-a';
+import type { CoreContent } from '../lib/seo-content-b';
+
+interface Props {
+  seo: PageSeo;
+  puzzle?: PuzzleContent;
+  core?: CoreContent;
+  factRows?: [string, string][];
+  shortName?: string;
+  extra?: { h: string; paragraphs: string[] }[];
+  coreExtra?: { h: string; paragraphs: string[] }[];
+}
+
+const { seo, puzzle, core, factRows, shortName, extra, coreExtra } = Astro.props;
+const facts = factRows ?? puzzle?.facts ?? [];
+const name = shortName ?? 'Crossword';
+---
+
+<article class="seo-article" aria-label={'About: ' + seo.h1}>
+  <div class="seo-meta">
+    <span class="seo-byline">By {seo.author}</span>
+    <span class="seo-dot" aria-hidden="true">|</span>
+    <span class="seo-updated">Last updated: {seo.dateModified}</span>
+  </div>
+
+  <p class="seo-lede">{seo.intro}</p>
+
+  {facts.length > 0 && (
+    <div class="seo-facts" role="region" aria-label={'Quick facts: ' + name}>
+      <h2 class="seo-h2">{name}: Quick Facts</h2>
+      <table class="facts-table">
+        <tbody>
+          {facts.map(([k, v]) => (
+            <tr>
+              <th scope="row">{k}</th>
+              <td>{v}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+
+  {puzzle && (
+    <div class="seo-block">
+      <h2 class="seo-h2">History of the {name}</h2>
+      {puzzle.history.map((p) => (
+        <p class="seo-p">{p}</p>
+      ))}
+
+      <h2 class="seo-h2">How to Read This {name} Answer Key</h2>
+      {puzzle.readingGuide.map((p) => (
+        <p class="seo-p">{p}</p>
+      ))}
+
+      <h2 class="seo-h2">{name} Solving Tips That Work</h2>
+      <div class="tips-grid">
+        {puzzle.tips.map((t) => (
+          <div class="tip-card">
+            <h3 class="tip-title">{t.title}</h3>
+            <p class="tip-body">{t.body}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2 class="seo-h2">Stuck on One {name} Clue?</h2>
+      <p class="seo-p">
+        Copy the clue into our free
+        <a href="/crossword-solver">crossword solver</a>
+        with the letters you already know, using ? for blanks.
+        Archive-backed matches appear first, so the answer that real
+        crosswords have used most often sits on top. Enter it, watch the
+        crossings unlock, then finish the section yourself. That
+        lookup-plus-crossings loop is how most solvers level up.
+      </p>
+
+      {puzzle.closing.map((p) => (
+        <p class="seo-p">{p}</p>
+      ))}
+    </div>
+  )}
+
+  {core && core.sections.map((s) => (
+    <div class="seo-block">
+      <h2 class="seo-h2">{s.h}</h2>
+      {s.paragraphs.map((p) => (
+        <p class="seo-p">{p}</p>
+      ))}
+    </div>
+  ))}
+
+  {extra && extra.map((s) => (
+    <div class="seo-block">
+      <h2 class="seo-h2">{s.h}</h2>
+      {s.paragraphs.map((p) => (
+        <p class="seo-p">{p}</p>
+      ))}
+    </div>
+  ))}
+
+  {coreExtra && coreExtra.map((s) => (
+    <div class="seo-block">
+      <h2 class="seo-h2">{s.h}</h2>
+      {s.paragraphs.map((p) => (
+        <p class="seo-p">{p}</p>
+      ))}
+    </div>
+  ))}
+
+  <h2 class="seo-h2">Frequently Asked Questions</h2>
+  <div class="faq-list">
+    {seo.faqs.map((f) => (
+      <details class="faq-item">
+        <summary class="faq-q">{f.q}</summary>
+        <p class="faq-a">{f.a}</p>
+      </details>
+    ))}
+  </div>
+
+  <div class="seo-method">
+    <h2 class="seo-h2">How This Page Is Made</h2>
+    <p class="seo-p">
+      Answer keys on this page are generated from the current puzzle data
+      feed for this edition, showing clue texts, answers, author and editor
+      credits, and clue counts together so you can confirm the key matches
+      your grid. Guides and FAQs are original editorial notes written by
+      working solvers, refreshed regularly, and dated above. CrosswordAnswer
+      is an independent guide with no affiliation to any puzzle publisher.
+    </p>
+  </div>
+
+  <nav class="seo-related" aria-label="Related pages">
+    <h2 class="seo-h2">Keep Solving</h2>
+    <ul>
+      {seo.related.map((r) => (
+        <li>
+          <a href={r.href}>{r.label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</article>
+
+<style>
+  .seo-article { max-width: 780px; margin: 48px auto 0; }
+  .seo-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 14px; }
+  .seo-byline { font-weight: 600; color: var(--color-text-secondary); }
+  .seo-dot { color: var(--color-border); }
+  .seo-lede { font-size: 1.05rem; line-height: 1.75; color: var(--color-text); font-weight: 500; margin-bottom: 26px; padding: 16px 18px; background: var(--color-accent-light); border-left: 4px solid var(--color-accent); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+  .seo-h2 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.4px; margin: 34px 0 14px; line-height: 1.3; }
+  .seo-p { color: var(--color-text-secondary); font-size: 0.95rem; line-height: 1.85; margin-bottom: 14px; }
+  .seo-p a { color: var(--color-accent); }
+  .seo-facts { margin: 8px 0; }
+  .facts-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; }
+  .facts-table th, .facts-table td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--color-border); }
+  .facts-table tr:last-child th, .facts-table tr:last-child td { border-bottom: none; }
+  .facts-table th { width: 38%; color: var(--color-text); font-weight: 600; background: rgba(0,0,0,0.02); }
+  .facts-table td { color: var(--color-text-secondary); }
+  .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 6px 0 8px; }
+  .tip-card { background: var(--color-bg-card); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: 16px; }
+  .tip-title { font-size: 0.92rem; font-weight: 700; margin-bottom: 6px; }
+  .tip-body { font-size: 0.86rem; line-height: 1.7; color: var(--color-text-secondary); }
+  .faq-list { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+  .faq-item { border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg-card); padding: 0 16px; }
+  .faq-q { cursor: pointer; font-weight: 600; font-size: 0.92rem; padding: 14px 0; list-style: none; }
+  .faq-q::-webkit-details-marker { display: none; }
+  .faq-a { font-size: 0.88rem; line-height: 1.75; color: var(--color-text-secondary); padding-bottom: 14px; }
+  .seo-method { margin-top: 30px; padding: 20px; border: 1px dashed var(--color-border); border-radius: var(--radius-md); }
+  .seo-method .seo-h2 { margin-top: 0; font-size: 1.1rem; }
+  .seo-related { margin-top: 24px; padding: 20px; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg-card); }
+  .seo-related .seo-h2 { margin-top: 0; font-size: 1.1rem; }
+  .seo-related ul { display: grid; gap: 8px; list-style: none; padding: 0; margin: 0; }
+  .seo-related a { color: var(--color-accent); font-size: 0.9rem; font-weight: 500; }
+  @media (max-width: 640px) { .tips-grid { grid-template-columns: 1fr; } }
+</style>

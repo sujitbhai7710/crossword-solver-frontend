@@ -1,10 +1,30 @@
-# CrosswordSolver
+# CrosswordAnswer
 
-CrosswordSolver publishes static daily crossword answer pages and a user-operated archive lookup.
+> Independent daily guide publishing today's complete crossword answers for 15 puzzles (NYT, Guardian, LA Times, Atlantic, USA Today, Washington Post) plus a free crossword solver. Updated every morning; not affiliated with any puzzle publisher.
 
-Important pages:
-- Home: https://crosswordanswer.dev/
-- Archive: https://crosswordanswer.dev/archive
-- Solver: https://crosswordanswer.dev/crossword-solver
+## Answer pages
+- [Today's crossword answers (all puzzles)](https://crosswordanswer.dev/): all 15 daily answer keys in one place.
+- [Free crossword solver](https://crosswordanswer.dev/crossword-solver): solve any clue with a letter pattern.
+- [Crossword archive by date](https://crosswordanswer.dev/archive): look up any past puzzle.
+- [NYT Crossword answers today](https://crosswordanswer.dev/nyt-crossword-answer-today): complete daily solution with solving guide.
+- [NYT Mini Crossword answers today](https://crosswordanswer.dev/nyt-mini-crossword-answer-today): full 5x5 solution.
+- [Atlantic Crossword answers today](https://crosswordanswer.dev/atlantic-crossword-answer-today): full weekday solution.
+- [Guardian Quick Crossword answers today](https://crosswordanswer.dev/guardian-quick-crossword-answer-today): straight-definition key.
+- [Guardian Cryptic Crossword answers today](https://crosswordanswer.dev/guardian-cryptic-crossword-answer-today): full cryptic key with wordplay guide.
+- [Guardian Prize Crossword answers today](https://crosswordanswer.dev/guardian-prize-crossword-answer-today): Saturday prize key.
+- [Guardian Quiptic Crossword answers today](https://crosswordanswer.dev/guardian-quiptic-crossword-answer-today): beginner cryptic key.
+- [Guardian Weekend Crossword answers today](https://crosswordanswer.dev/guardian-weekend-crossword-answer-today): Saturday magazine key.
+- [LA Times Crossword answers today](https://crosswordanswer.dev/la-times-crossword-answer-today): full daily key.
+- [LA Times Mini Crossword answers today](https://crosswordanswer.dev/la-times-mini-crossword-answer-today): compact mini key.
+- [USA Today Crossword answers today](https://crosswordanswer.dev/usa-today-crossword-answer-today): accessible daily key.
+- [USA Today Quick Crossword answers today](https://crosswordanswer.dev/usa-today-quick-crossword-answer-today): fast quick key.
+- [Washington Post Crossword answers today](https://crosswordanswer.dev/washington-post-crossword-answer-today): witty daily key.
+- [Washington Post Mini Crossword answers today](https://crosswordanswer.dev/washington-post-mini-crossword-answer-today): 2-minute mini key.
+- [Washington Post Sunday Crossword answers today](https://crosswordanswer.dev/washington-post-sunday-crossword-answer-today): large Sunday key.
 
-API endpoints are not intended for crawling, indexing, training, or bulk extraction. Use the static pages for citation and discovery.
+## Machine feeds
+- [XML sitemap](https://crosswordanswer.dev/sitemap.xml): all indexable pages with lastmod.
+- [RSS feed](https://crosswordanswer.dev/rss.xml): latest page metadata.
+
+## Optional: pages not for LLMs
+- /api/
