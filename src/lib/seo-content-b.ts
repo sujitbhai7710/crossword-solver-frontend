@@ -229,7 +229,7 @@ export const CORE_CONTENT: Record<string, CoreContent> = {
   home: {
     sections: [
       {
-        h: 'Today’s Crossword Answers — All 15 Puzzles in One Place',
+        h: 'All 15 Puzzles in One Place',
         paragraphs: [
           'CrosswordAnswer exists for one simple reason: no solver should have to hunt across fifteen publisher sites every morning. This homepage gathers today’s complete answer keys for the NYT daily and Mini, the Atlantic, all five Guardian crosswords, both LA Times puzzles, both USA Today puzzles, and all three Washington Post puzzles. Pick the card matching your grid and the full Across and Down solution opens in one clean, fast page.',
           'Every puzzle page follows the same trustworthy layout: the puzzle date and day of the week, the author and editor credits, total clue counts, and the complete clue-by-clue key. Answers update each morning as soon as the newest puzzle is available, so the key you see matches the grid you hold. When only one clue blocks you, use find-in-page on its number and check just that entry — no spoilers for the rest.',
@@ -266,7 +266,7 @@ export const CORE_CONTENT: Record<string, CoreContent> = {
   solver: {
     sections: [
       {
-        h: 'Crossword Solver — Solve Any Clue in Seconds',
+        h: 'How the Solver Finds Answers',
         paragraphs: [
           'The CrosswordAnswer solver answers one question: given this clue and these letters, what fits? Type the clue exactly as printed (“Cookie brand”, “Flower?”, “[Groan]”) and optionally add what you know about the answer. Known letters go in place, unknown letters become question marks: O?E? means a four-letter answer starting with O and ending with E in the middle pattern. Press solve and ranked candidates appear instantly.',
           'Ranking is where this solver earns its keep. Archive matches — answers that real crosswords have actually used for similar clues — rank first, ordered by frequency and recency. That means OREO outranks obscure alternatives for “Cookie brand” because history says so. When the archive holds nothing strong, broader dictionary and language-model suggestions fill the gap below, clearly separated so you always know which answers carry historical weight.',
@@ -302,7 +302,7 @@ export const CORE_CONTENT: Record<string, CoreContent> = {
   archive: {
     sections: [
       {
-        h: 'Crossword Archive — Past Answers by Source and Date',
+        h: 'Past Answers by Source and Date',
         paragraphs: [
           'The archive answers the second-most common solver question after “what’s today’s answer?”: “what was the answer on…?” Pick any of the 15 sources, choose a calendar date, and the stored puzzle opens with its full Across and Down key — the same clean layout as the daily pages, generated on demand from stored data.',
           'Coverage spans the whole site: NYT daily and Mini, Atlantic, Guardian Quick, Cryptic, Prize, Quiptic, and Weekend, LA Times daily and Mini, USA Today daily and Quick, and Washington Post daily, Mini, and Sunday. Whether you abandoned a Saturday Prize mid-grid or want to replay a famous Sunday theme, the edition you need is a date-picker away.',

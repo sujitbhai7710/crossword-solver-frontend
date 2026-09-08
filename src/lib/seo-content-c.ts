@@ -163,7 +163,7 @@ export const ARCHIVE_EXTRA: CoreExtra[] = [
     h: 'Archive Etiquette: Spoilers and Sharing',
     paragraphs: [
       'Answer keys are spoilers by nature, so share archive links thoughtfully. Sending a friend the direct answer to a puzzle they are still solving ruins their afternoon, while sending them the lookup for a puzzle they abandoned last week rescues it. When settling debates, quote the date alongside the answer, since crossword answers repeat across years and the date is what makes your citation authoritative.',
-      'Teachers, coaches, and club organizers form the most creative archive audience. Old grids make excellent classroom material because they package vocabulary, wordplay, and general knowledge into one engaging format. Print a past Thursday for advanced students or a past Quick for beginners, work through the theme together, and use the stored key to keep the lesson moving. A weekly archived puzzle does more for love of language than any worksheet. Start this week: pick one archived grid, solve it together, and watch vocabulary grow.',
+      'Teachers, coaches, and club organizers form the most creative archive audience. Old grids make excellent classroom material because they package vocabulary, wordplay, and general knowledge into one engaging format. Print a past Thursday for advanced students or a past Quick for beginners, work through the theme together, and use the stored key to keep the lesson moving. A weekly archived puzzle does more for love of language than any worksheet. Start this week: pick one archived grid, solve it together, and watch vocabulary grow week after week.',
     ],
   },
 ];
